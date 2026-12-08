@@ -403,6 +403,11 @@ enseña su número de Tatoeba, su autor y la licencia, con enlaces.
   el banco. Descarga KANJIDIC2 de edrdg.org; si no puede, usa la copia en JSON del paquete de npm
   `kanjidic2-json` (`KANJIDIC2_SOURCE=npm` la elige directamente). Imprime las palabras cuyas
   lecturas corrigió y las lecturas especiales que no cuentan.
+- `node tools/kanji-levels.mjs [N5 N4 …]` informa de los kanjis del banco que no están en la lista JLPT
+  de su nivel y del nivel que les toca (regla en `docs/COMO-FUNCIONA.md`, sección 2); con `--apply`
+  los mueve de `bank/<nivel>.js` y de `bank/frequency.js`. Después hay que rehacer
+  `bank/kanji-info.js` (`KANJIDIC2_SOURCE=npm node tools/build-kanji.mjs`). Las listas salen de
+  kanji-data (github.com/davidluzgouveia/kanji-data, MIT), que se descarga a `tools/cache/`.
 - `node tools/coverage.mjs` informa de cuántas frases comunes hay por cada pareja (kanji, lectura)
   y `node tools/size-report.mjs`, del tamaño de los archivos.
 - «Lecturas de kanji practicadas», en Estadísticas, se guarda en cada dispositivo y no se sincroniza.

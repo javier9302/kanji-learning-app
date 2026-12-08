@@ -61,7 +61,7 @@ La vista previa del enlace (título, descripción e icono) sale de las etiquetas
 
 | Archivo | Contenido | Origen | ¿Se edita a mano? |
 |---|---|---|---|
-| `bank/n5.js` … `bank/n1.js` | Palabras (escritura, lectura, significados en/es, otras lecturas válidas, ambigua, casi siempre en kana) y kanjis (carácter, significados, on, kun) de cada nivel JLPT | Listas JLPT de open-anki-jlpt-decks + JMdict y KANJIDIC2 | No |
+| `bank/n5.js` … `bank/n1.js` | Palabras (escritura, lectura, significados en/es, otras lecturas válidas, ambigua, casi siempre en kana) y kanjis (carácter, significados, on, kun) de cada nivel JLPT | Listas JLPT de open-anki-jlpt-decks + JMdict y KANJIDIC2. Nivel de los kanjis: las listas de Tanos (N5 79 + 分, N4 166); los que no están en ninguna, por `tools/kanji-levels.mjs` (ver «Nivel de los kanjis que no están en las listas») | No |
 | `bank/bank.js` | Carga los niveles y documenta el formato | — | Sí |
 | `bank/frequency.js` | Puesto de frecuencia de cada palabra (1 = la más usada) y palabras en kana por frecuencia | Lista de frecuencia que no se publica | No |
 | `bank/aliases.js` | Otras escrituras de una palabra del banco (終る = 終わる, 御飯 = ご飯) | `tools/build-dictionary.mjs` desde JMdict | No |
@@ -190,6 +190,23 @@ con kanji que no tenga tarjeta la recibe al abrir la app, repartidas entre 2 y 2
 
 - Lo que decide es el **nivel de sus kanjis**, no el de la palabra (`kanjiGate`). Una palabra sale si
   todos sus kanjis son del nivel del usuario o inferior, o ya los conoce.
+- **Nivel de los kanjis que no están en las listas** (`tools/kanji-levels.mjs`, regla en
+  `tools/lib/kanji-levels.js`). Las listas de kanjis por nivel (Tanos) son de antes de 2010 y no
+  traen 誰, 鍵, 頃 ni los que no son jōyō. Cada uno recibe nivel así:
+  - Si la lista no lo trae pero tiene nivel en el JLPT antiguo (de 4 niveles), es un hueco de la
+    lista: el antiguo 4 es N5 (分), el 3 es N4; con el 2 (N3 o N2) y el 1 (N1) se queda si ya
+    está en uno de esos (可, 無, 的, 身, 畑, 丈); si no, sigue la regla.
+  - Si no es jōyō (醤, 鹸, 嘘, 噛, 噌, 濡, 飴, 咳, 噂…), **N1**.
+  - Si lo es, por el puesto de la palabra más frecuente del banco que lo lleva, comparado con los
+    kanjis de las listas: hasta el n.º 1464 (punto medio entre las medianas de N3 y N2) **N3**,
+    hasta el 2677 (entre N2 y N1) **N2**, y si no **N1**. Si ninguna palabra suya está en la lista
+    de frecuencia, el nivel de la más básica que lo lleva (膝, 尻, 脇: N3).
+  - Nunca por debajo de N3.
+  Hoy cada nivel tiene los de su lista y estos: N5, 分; N3, 誰 y 13 jōyō sin dato de frecuencia
+  (膝, 尻, 脇, 僅…) o del JLPT antiguo (可, 無, 的, 身, 畑, 慌…); N2, 35 (鍵, 箸, 頃, 鍋, 袖, 顎…);
+  N1, 175 (los que no son jōyō y los jōyō poco frecuentes). Por eso 誰, 鍵 o 挨拶 no salen solas a
+  quien está en N5 o N4 (se pueden agregar a mano); 椅子, 醤油, 石鹸, 味噌 o 赤ん坊 sí, por la
+  excepción de abajo.
 - Excepción: una palabra de varios kanjis puede llevar uno de nivel superior si el usuario conoce
   al menos uno de los suyos y la palabra es de su nivel o inferior.
 - Las agregadas a mano y las marcadas «Conozco la palabra pero no el kanji» no tienen límite.
