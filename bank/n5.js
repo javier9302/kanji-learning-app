@@ -614,6 +614,7 @@ BANK.add("N5", {
     ["雨",["rain"],["lluvia"],["ウ"],["あめ","あま-","-さめ"]],
     ["電",["electricity"],["electricidad","eléctrico"],["デン"],[]],
     ["食",["eat","food"],["alimento","comida","eclipse"],["ショク","ジキ"],["く.う","く.らう","た.べる","は.む"]],
-    ["高",["tall","high","expensive"],["alto","caro","sobresaliente"],["コウ"],["たか.い","たか","-だか","たか.まる","たか.める"]]
+    ["高",["tall","high","expensive"],["alto","caro","sobresaliente"],["コウ"],["たか.い","たか","-だか","たか.まる","たか.める"]],
+    ["分",["part","minute of time","segment"],["parte","segmento","minuto"],["ブン","フン","ブ"],["わ.ける","わ.け","わ.かれる","わ.かる","わ.かつ"]]
   ]
 });

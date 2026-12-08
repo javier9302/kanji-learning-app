@@ -9,8 +9,8 @@
    que guarda el nivel de cada kanji.
    Las listas JLPT (las de Tanos) salen del campo jlpt_new de kanji-data
    (github.com/davidluzgouveia/kanji-data, MIT), que se descarga a tools/cache/.
-   Un kanji sin jlpt_new pero con nivel 4 o 3 del JLPT antiguo (分) no se mueve: le
-   falta el dato a la fuente, no es un kanji raro. Se avisa para revisarlo a mano.
+   Un kanji sin jlpt_new pero con nivel del JLPT antiguo (分, 可, 身) es un hueco de la
+   fuente: se usa el nivel antiguo (regla 0 de tools/lib/kanji-levels.js).
    El grado escolar también sale de kanji-data: la copia de KANJIDIC2 de
    kanji-info.js no tiene algunos de los kanjis jōyō de 2010 (叱). */
 import fs from "node:fs";
@@ -36,10 +36,15 @@ const ref = JSON.parse(fs.readFileSync(await download(DATA_URL, "kanji-data", "k
 const official = (c) => ref[c]?.jlpt_new ? `N${ref[c].jlpt_new}` : null;
 
 // El puesto de la palabra más frecuente del banco con cada kanji (en kana no cuentan)
-const best = new Map();
+// y el nivel de la más básica, para los que no tienen ninguna en la lista de frecuencia
+const best = new Map(), basic = new Map();
 for (const word of BANK.words.values()) {
+  if (word.kana) continue;
+  for (const c of word.kanji) {
+    if (!basic.has(c) || LEVELS.indexOf(word.level) < LEVELS.indexOf(basic.get(c))) basic.set(c, word.level);
+  }
   const rank = BANK.frequency[word.id];
-  if (!rank || word.kana) continue;
+  if (!rank) continue;
   for (const c of word.kanji) if (!best.has(c) || rank < best.get(c).rank) best.set(c, { rank, word: word.w });
 }
 
@@ -57,11 +62,11 @@ for (const level of levels) {
     const info = BANK.kanjiInfo.get(c), word = best.get(c);
     // La copia de KANJIDIC2 de kanji-info.js es anterior a 2010 en algunos: 叱 sale sin grado
     const grade = ref[c]?.grade || info?.grade || 0;
-    const describe = `${c}  palabra ${word ? `${word.word} (n.º ${word.rank})` : "—"}, grado ${grade || "—"}`;
+    const oldLevel = ref[c]?.jlpt_old || null;
+    const describe = `${c}  palabra ${word ? `${word.word} (n.º ${word.rank})` : `— (la más básica, ${basic.get(c) || "—"})`}, grado ${grade || "—"}` +
+      (oldLevel ? `, JLPT antiguo ${oldLevel}` : "");
     if (official(c)) { review.push(`${describe}: la lista lo pone en ${official(c)}`); continue; }
-    // JLPT antiguo 4 o 3 (N5-N4) sin nivel nuevo: falta el dato, es de principiante (分)
-    if (ref[c]?.jlpt_old >= 3) { review.push(`${describe}: sin nivel nuevo en la fuente (JLPT antiguo ${ref[c].jlpt_old})`); continue; }
-    const target = outsideLevel({ wordRank: word?.rank, grade }, thresholds);
+    const target = outsideLevel({ wordRank: word?.rank, wordLevel: basic.get(c), grade, oldLevel, current: level }, thresholds);
     console.log(`  ${describe} -> ${target}${target === level ? " (se queda)" : ""}`);
     if (target !== level) moves.set(c, target);
   }

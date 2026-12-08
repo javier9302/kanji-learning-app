@@ -8,11 +8,16 @@
    demostrar y escribir, y le salían palabras con ellos (kanjiGate).
 
    La regla, de más a menos fuerte:
+     0. Si la fuente no le da nivel nuevo pero sí del JLPT antiguo (de 4 niveles), es
+        un hueco de la fuente, no un kanji raro: el antiguo 4 es N5 y el 3 es N4 (分,
+        de 分かる, estaba en N3); con el 2 vale N3 o N2 y con el 1, N1: si su nivel ya
+        es uno de esos se queda (可, 無, 的, 身), y si no sigue la regla.
      1. Fuera de la lista jōyō (grado escolar 9-10 o sin grado: 醤, 鹸, 嘘, 噌) -> N1.
      2. Por la frecuencia de la palabra más usada del banco que lo lleva, comparada
         con la de los kanjis de las listas: hasta el punto medio entre la mediana
-        de N3 y la de N2 es N3, hasta el punto medio entre N2 y N1 es N2, y si no
-        (o si ninguna palabra suya está en la lista de frecuencia) N1.
+        de N3 y la de N2 es N3, hasta el punto medio entre N2 y N1 es N2, y si no N1.
+        Si ninguna palabra suya está en la lista de frecuencia, el nivel de la más
+        básica que lo lleva (膝: ひざ es vocabulario de N3).
      3. Nunca por debajo de N3: lo que no está en las listas de N5 y N4 no es
         de principiante, aunque una palabra suya sea frecuente (誰 だれ -> N3).
    La frecuencia en prensa de KANJIDIC2 no sirve aquí: pone 誰 y 頃 a la altura de
@@ -37,14 +42,24 @@ function levelThresholds(ranks) {
   return { N3: Math.round((m3 + m2) / 2), N2: Math.round((m2 + m1) / 2) };
 }
 
+/* Qué niveles nuevos corresponden a cada nivel del JLPT antiguo */
+const OLD_LEVELS = { 4: ["N5"], 3: ["N4"], 2: ["N3", "N2"], 1: ["N1"] };
+
 /* El nivel de un kanji que no está en las listas.
-     wordRank  puesto de su palabra más frecuente del banco (0 o null: ninguna en la lista)
-     grade     grado escolar de KANJIDIC2 (1-6 primaria, 8 secundaria: jōyō; 9-10 nombres) */
-function outsideLevel({ wordRank, grade }, thresholds) {
+     wordRank   puesto de su palabra más frecuente del banco (0 o null: ninguna en la lista)
+     wordLevel  nivel de la palabra más básica del banco que lo lleva
+     grade      grado escolar de KANJIDIC2 (1-6 primaria, 8 secundaria: jōyō; 9-10 nombres)
+     oldLevel   nivel del JLPT antiguo (1-4), si lo tiene
+     current    su nivel en el banco ahora */
+function outsideLevel({ wordRank, wordLevel, grade, oldLevel, current }, thresholds) {
+  const old = OLD_LEVELS[oldLevel];
+  if (old && oldLevel >= 3) return old[0];
+  if (old?.includes(current)) return current;
   if (!(grade >= 1 && grade <= 8)) return "N1";
   let level = "N1";
   if (wordRank && wordRank <= thresholds.N3) level = "N3";
   else if (wordRank && wordRank <= thresholds.N2) level = "N2";
+  else if (!wordRank && LEVELS.includes(wordLevel)) level = wordLevel;
   return LEVELS.indexOf(level) < LEVELS.indexOf(FLOOR) ? FLOOR : level;
 }
 

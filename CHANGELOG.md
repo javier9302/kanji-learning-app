@@ -6,6 +6,11 @@ Cómo funciona todo hoy: [docs/COMO-FUNCIONA.md](docs/COMO-FUNCIONA.md).
 
 ## 2026-12-08
 
+- **Niveles de kanji corregidos en N3, N2 y N1**: 100 kanjis que tenían el nivel de la primera
+  palabra que los usa pasan al que les toca por su frecuencia (los que no son de uso oficial, como
+  咳, 噂 o 叩, a N1; 鍋, 袖, 拭 o 蹴 a N2). **分 vuelve a N5**: estaba en N3, así que 分かる no salía
+  sola a quien empieza. Ya no hace falta escribir ni demostrar esos kanjis raros para
+  terminar N3 o N2.
 - **Niveles de kanji corregidos en N5 y N4** (`357fb8c`): tenían 21 kanjis que no son de esos niveles (飴, 鍵, 誰,
   箸, 椅, 醤, 鹸, 貼 en N5; 嘘, 喉, 噛, 痩, 坊, 匂, 挨, 拶, 噌, 凄, 叱, 濡, 頃 en N4). Ahora N5 tiene los
   79 de su lista y N4 los 166 de la suya; esos 21 pasan a N3 (誰), N2 o N1 según lo frecuentes que
