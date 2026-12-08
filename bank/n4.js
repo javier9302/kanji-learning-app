@@ -693,19 +693,6 @@ BANK.add("N4", {
     ["験",["verification","effect","testing"],["prueba","intento","efecto"],["ケン","ゲン"],["あかし","しるし","ため.す","ためし"]],
     ["魚",["fish"],["pez","pescado"],["ギョ"],["うお","さかな","-ざかな"]],
     ["鳥",["bird","chicken"],["pájaro","ave"],["チョウ"],["とり"]],
-    ["黒",["black"],["negro","maldad"],["コク"],["くろ","くろ.ずむ","くろ.い"]],
-    ["嘘",["lie","falsehood"],["mentira","falsedad"],["キョ","コ"],["うそ","ふ.く"]],
-    ["喉",["throat","voice"],["garganta"],["コウ"],["のど"]],
-    ["噛",["chew","bite","gnaw"],["morder","masticar"],["コウ","ゴウ"],["か.む","か.じる"]],
-    ["痩",["get thin"],["adelgazar"],["ソウ","チュウ","シュウ"],["や.せる"]],
-    ["坊",["boy","priest's residence","priest"],["chico","muchacho","sacerdote"],["ボウ","ボッ"],[]],
-    ["匂",["fragrant","stink","glow"],["oler","fragante","oloroso"],[],["にお.う","にお.い","にお.わせる"]],
-    ["挨",["approach","draw near","push open"],["empujar","acercarse"],["アイ"],["ひら.く"]],
-    ["拶",["be imminent","draw close"],["acercarse","ser inminente"],["サツ"],["せま.る"]],
-    ["噌",["boisterous"],["bullicioso"],["ソウ","ショウ","ソ"],["かまびす.しい"]],
-    ["凄",["uncanny","weird","threatening"],["tremendo","escalofriante"],["セイ","サイ"],["さむ.い","すご.い","すさ.まじい"]],
-    ["叱",["scold","reprove"],["regañina","reproche","regañar"],["シツ","シチ","カ"],["しか.る"]],
-    ["濡",["get wet","damp","make love"],["mojarse"],["ジュ","ニュ"],["ぬれ.る","ぬら.す","ぬ.れる","ぬ.らす","うるお.い"]],
-    ["頃",["time","about","toward"],["tiempo","aproximadamente","hacia"],["ケイ","キョウ"],["ころ","ごろ","しばら.く"]]
+    ["黒",["black"],["negro","maldad"],["コク"],["くろ","くろ.ずむ","くろ.い"]]
   ]
 });

@@ -1779,6 +1779,18 @@ BANK.add("N2", {
     ["喧",["noisy","boisterous"],["ruidoso","escandaloso","bullicioso"],["ケン"],["やかま.しい","かまびす.しい"]],
     ["蘇",["be resuscitated","revived","perilla"],["revivir","resucitar","rehabilitar"],["ソ","ス"],["よみがえ.る"]],
     ["煉",["refine metals","kneading over fire"],["refinar","amasar al fuego"],["レン"],["ね.る"]],
-    ["詫",["apologize"],["disculparse"],["タ"],["わび","わび.しい","かこつ","わ.びる","わび.る"]]
+    ["詫",["apologize"],["disculparse"],["タ"],["わび","わび.しい","かこつ","わ.びる","わび.る"]],
+    ["鍵",["key"],["llave","tecla (piano","órgano"],["ケン"],["かぎ"]],
+    ["箸",["chopsticks"],["palillos (para comer o cocinar)"],["チョ","チャク"],["はし"]],
+    ["椅",["chair"],["silla","asiento"],["イ"],[]],
+    ["貼",["stick","paste","apply"],["pegar","engomar","aplicar"],["テン","チョウ"],["は.る","つ.く"]],
+    ["痩",["get thin"],["adelgazar"],["ソウ","チュウ","シュウ"],["や.せる"]],
+    ["坊",["boy","priest's residence","priest"],["chico","muchacho","sacerdote"],["ボウ","ボッ"],[]],
+    ["匂",["fragrant","stink","glow"],["oler","fragante","oloroso"],[],["にお.う","にお.い","にお.わせる"]],
+    ["挨",["approach","draw near","push open"],["empujar","acercarse"],["アイ"],["ひら.く"]],
+    ["拶",["be imminent","draw close"],["acercarse","ser inminente"],["サツ"],["せま.る"]],
+    ["凄",["uncanny","weird","threatening"],["tremendo","escalofriante"],["セイ","サイ"],["さむ.い","すご.い","すさ.まじい"]],
+    ["叱",["scold","reprove"],["regañina","reproche","regañar"],["シツ","シチ","カ"],["しか.る"]],
+    ["頃",["time","about","toward"],["tiempo","aproximadamente","hacia"],["ケイ","キョウ"],["ころ","ごろ","しばら.く"]]
   ]
 });

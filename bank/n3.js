@@ -2287,6 +2287,7 @@ BANK.add("N3", {
     ["吠",["bark","howl","cry"],["ladrar","rugir","aullar"],["ハイ","ベイ"],["ほえ.る","ほ.える"]],
     ["撒",["scatter","sprinkle","give them the slip"],["esparcir","rociar"],["サン","サツ"],["ま.く"]],
     ["綴",["compose","spell","write"],["composición","encuadernación","ortografía"],["テイ","テツ","テチ"],["と.じる","つづ.る","つづり","すみ.やか"]],
-    ["捲",["roll","wind","coil"],["enrollar","pasar páginas"],["ケン"],["ま.く","ま.くる","まく.る","めく.る","まく.れる"]]
+    ["捲",["roll","wind","coil"],["enrollar","pasar páginas"],["ケン"],["ま.く","ま.くる","まく.る","めく.る","まく.れる"]],
+    ["誰",["who","someone","somebody"],["quién","alguien"],["スイ"],["だれ","たれ","た"]]
   ]
 });

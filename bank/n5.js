@@ -614,14 +614,6 @@ BANK.add("N5", {
     ["雨",["rain"],["lluvia"],["ウ"],["あめ","あま-","-さめ"]],
     ["電",["electricity"],["electricidad","eléctrico"],["デン"],[]],
     ["食",["eat","food"],["alimento","comida","eclipse"],["ショク","ジキ"],["く.う","く.らう","た.べる","は.む"]],
-    ["高",["tall","high","expensive"],["alto","caro","sobresaliente"],["コウ"],["たか.い","たか","-だか","たか.まる","たか.める"]],
-    ["飴",["rice jelly","candy"],["golosina","dulce de arroz"],["イ","シ"],["あめ","やしな.う"]],
-    ["鍵",["key"],["llave","tecla (piano","órgano"],["ケン"],["かぎ"]],
-    ["誰",["who","someone","somebody"],["quién","alguien"],["スイ"],["だれ","たれ","た"]],
-    ["箸",["chopsticks"],["palillos (para comer o cocinar)"],["チョ","チャク"],["はし"]],
-    ["椅",["chair"],["silla","asiento"],["イ"],[]],
-    ["醤",["a kind of miso"],["tipo de miso"],["ショウ"],["ひしお"]],
-    ["鹸",["saltiness"],["salinidad","salmuera","jabón"],["ケン","カン","セン"],["あ.く"]],
-    ["貼",["stick","paste","apply"],["pegar","engomar","aplicar"],["テン","チョウ"],["は.る","つ.く"]]
+    ["高",["tall","high","expensive"],["alto","caro","sobresaliente"],["コウ"],["たか.い","たか","-だか","たか.まる","たか.める"]]
   ]
 });

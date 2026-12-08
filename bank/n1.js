@@ -3518,6 +3518,14 @@ BANK.add("N1", {
     ["爛",["be sore","inflamed","bleary"],["inflamado","resplandeciente"],["ラン"],["ただ.れる"]],
     ["蒲",["bullrush","flag","cattail"],["espadaña","anea"],["ホ","ボ","フ"],["がま","かば","かま"]],
     ["凰",["female phoenix bird"],["fénix hembra"],["コウ","オウ"],["おおとり"]],
-    ["麒",["Chinese unicorn","genius","giraffe"],["unicornio chino","genio"],["キ"],[]]
+    ["麒",["Chinese unicorn","genius","giraffe"],["unicornio chino","genio"],["キ"],[]],
+    ["飴",["rice jelly","candy"],["golosina","dulce de arroz"],["イ","シ"],["あめ","やしな.う"]],
+    ["醤",["a kind of miso"],["tipo de miso"],["ショウ"],["ひしお"]],
+    ["鹸",["saltiness"],["salinidad","salmuera","jabón"],["ケン","カン","セン"],["あ.く"]],
+    ["嘘",["lie","falsehood"],["mentira","falsedad"],["キョ","コ"],["うそ","ふ.く"]],
+    ["喉",["throat","voice"],["garganta"],["コウ"],["のど"]],
+    ["噛",["chew","bite","gnaw"],["morder","masticar"],["コウ","ゴウ"],["か.む","か.じる"]],
+    ["噌",["boisterous"],["bullicioso"],["ソウ","ショウ","ソ"],["かまびす.しい"]],
+    ["濡",["get wet","damp","make love"],["mojarse"],["ジュ","ニュ"],["ぬれ.る","ぬら.す","ぬ.れる","ぬ.らす","うるお.い"]]
   ]
 });
